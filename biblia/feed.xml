@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="https://darlingush.com.ar/biblia/feed.xml" rel="self" type="application/atom+xml" /><link href="https://darlingush.com.ar/biblia/" rel="alternate" type="text/html" /><updated>2026-06-08T07:22:57-03:00</updated><id>https://darlingush.com.ar/biblia/feed.xml</id><title type="html">Biblia Católica Straubinger</title><subtitle>Biblia católica, traducida y comentada por Monseñor Juan Straubinger</subtitle><entry><title type="html">ALTERED TITLE!</title><link href="https://darlingush.com.ar/biblia/arbitrary/path/2025/03/23/welcome-to-jekyll.html" rel="alternate" type="text/html" title="ALTERED TITLE!" /><published>2025-03-23T01:18:41-03:00</published><updated>2025-03-23T01:18:41-03:00</updated><id>https://darlingush.com.ar/biblia/arbitrary/path/2025/03/23/welcome-to-jekyll</id><content type="html" xml:base="https://darlingush.com.ar/biblia/arbitrary/path/2025/03/23/welcome-to-jekyll.html"><![CDATA[<h1 id="carta-del-apóstol-san-judas">Carta del apóstol San Judas</h1>
+
+<ul id="markdown-toc">
+  <li><a href="#carta-del-apóstol-san-judas" id="markdown-toc-carta-del-apóstol-san-judas">Carta del apóstol San Judas</a></li>
+  <li><a href="#t1" id="markdown-toc-t1">Main title</a>    <ul>
+      <li><a href="#t2-1" id="markdown-toc-t2-1">secondary title</a>        <ul>
+          <li><a href="#t3-1" id="markdown-toc-t3-1">tertiary title</a></li>
+        </ul>
+      </li>
+      <li><a href="#t2-2" id="markdown-toc-t2-2">secondary title</a>        <ul>
+          <li><a href="#t3-2" id="markdown-toc-t3-2">tertiary title</a></li>
+        </ul>
+      </li>
+      <li><a href="#genesis" id="markdown-toc-genesis">Génesis</a></li>
+      <li><a href="#éxodo" id="markdown-toc-éxodo">Éxodo</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h1 id="t1"><a href="#t1">Main title</a></h1>
+
+<h2 id="t2-1"><a href="#t2-1">secondary title</a></h2>
+
+<p>some text</p>
+
+<h3 id="t3-1"><a href="#t3-1">tertiary title</a></h3>
+
+<p>some text</p>
+
+<h2 id="t2-2"><a href="#t2-2">secondary title</a></h2>
+
+<p>some text</p>
+
+<h3 id="t3-2"><a href="#t3-2">tertiary title</a></h3>
+
+<p>some text</p>
+
+<p id="exodo">ESTE PÁRRAFO ES EL ÉXODO</p>
+
+<p>You’ll find this post in your <code class="language-plaintext highlighter-rouge">_posts</code> directory. Go ahead and edit it and re-build the site to see your changes. You can rebuild the site in many different ways, but the most common way is to run <code class="language-plaintext highlighter-rouge">jekyll serve</code>, which launches a web server and auto-regenerates your site when a file is updated.</p>
+
+<p>SOME TEXT INSERTED BY ME!!!
+Made by materialknight.</p>
+
+<p>Jekyll requires blog post files to be named according to the following format:</p>
+
+<p><code class="language-plaintext highlighter-rouge">YEAR-MONTH-DAY-title.MARKUP</code></p>
+
+<p>Where <code class="language-plaintext highlighter-rouge">YEAR</code> is a four-digit number, <code class="language-plaintext highlighter-rouge">MONTH</code> and <code class="language-plaintext highlighter-rouge">DAY</code> are both two-digit numbers, and <code class="language-plaintext highlighter-rouge">MARKUP</code> is the file extension representing the format used in the file. After that, include the necessary front matter. Take a look at the source for this post to get an idea about how it works.</p>
+
+<p>Jekyll also offers powerful support for code snippets:</p>
+
+<figure class="highlight"><pre><code class="language-ruby" data-lang="ruby"><span class="k">def</span> <span class="nf">print_hi</span><span class="p">(</span><span class="nb">name</span><span class="p">)</span>
+  <span class="nb">puts</span> <span class="s2">"Hi, </span><span class="si">#{</span><span class="nb">name</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">end</span>
+<span class="n">print_hi</span><span class="p">(</span><span class="s1">'Tom'</span><span class="p">)</span>
+<span class="c1">#=&gt; prints 'Hi, Tom' to STDOUT.</span></code></pre></figure>
+
+<p>Check out the <a href="https://jekyllrb.com/docs/home">Jekyll docs</a> for more info on how to get the most out of Jekyll. File all bugs/feature requests at <a href="https://github.com/jekyll/jekyll">Jekyll’s GitHub repo</a>. If you have questions, you can ask them on <a href="https://talk.jekyllrb.com/">Jekyll Talk</a>.</p>
+
+<h2 id="genesis"><a href="#genesis">Génesis</a></h2>
+<h2 id="éxodo"><a href="#exodo">Éxodo</a></h2>
+
+<p><a href="/biblia/mypost#targetid">link a otra página</a></p>
+
+<p>texto en otra linea</p>
+
+<p>“</p>]]></content><author><name>materialknight</name></author><category term="arbitrary" /><category term="path" /><summary type="html"><![CDATA[Carta del apóstol San Judas]]></summary></entry><entry><title type="html">title and date overriden by YAML</title><link href="https://darlingush.com.ar/biblia/mypost" rel="alternate" type="text/html" title="title and date overriden by YAML" /><published>2025-03-23T01:18:41-03:00</published><updated>2025-03-23T01:18:41-03:00</updated><id>https://darlingush.com.ar/biblia/new-blogpost</id><content type="html" xml:base="https://darlingush.com.ar/biblia/mypost"><![CDATA[<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p>Some content</p>
+
+<p id="targetid">Some content</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Some content]]></summary></entry></feed>

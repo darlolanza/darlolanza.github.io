@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth" style="color-scheme: light dark">
+<html lang="es" class="scroll-smooth" style="color-scheme: light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#030014" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#eef1f6">
   <title>Bitácora — Dario Lanza</title>
   <meta name="description" content="Bitácora personal de Dario Lanza: notas, reflexiones y proceso de trabajo.">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,14 +13,29 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Space Grotesk', 'sans-serif'],
-            display: ['Archivo', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            display: ['Inter', 'sans-serif'],
           },
           colors: {
-            brand: {
-              DEFAULT: '#8b5cf6',
-              hover: '#7c3aed',
+            canvas: {
+              light: '#eef1f6',
+              deep: '#0d1117',
             },
+            ink: {
+              light: '#111827',
+              soft: '#5f6574',
+              dark: '#eef2ff',
+            },
+            accent: {
+              DEFAULT: '#5b7cfa',
+              hover: '#2f4ee6',
+              soft: '#dce4ff',
+              dark: '#9db2ff',
+            }
+          },
+          boxShadow: {
+            vellum: '0 18px 48px rgba(15, 23, 42, 0.12)',
+            night: '0 28px 80px rgba(2, 6, 23, 0.38)',
           },
         }
       }
@@ -29,106 +43,528 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script>
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
-    }
+    document.documentElement.style.colorScheme = 'light';
   </script>
   <style>
-    body { -webkit-font-smoothing: antialiased; }
-    .prose p { margin-bottom: 0.75rem; }
-    .prose ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.75rem; }
-    .prose img { border-radius: 0.75rem; max-width: 100%; height: auto; margin: 0.75rem 0; }
+    :root {
+      --paper-grid: rgba(91, 124, 250, 0.08);
+      --paper-line: rgba(91, 124, 250, 0.24);
+      --entry-border: rgba(255, 255, 255, 0.42);
+      --entry-bg: rgba(255, 255, 255, 0.58);
+      --entry-shadow: 0 18px 55px rgba(15, 23, 42, 0.14);
+    }
+    .dark {
+      --paper-grid: rgba(91, 124, 250, 0.08);
+      --paper-line: rgba(91, 124, 250, 0.24);
+      --entry-border: rgba(255, 255, 255, 0.42);
+      --entry-bg: rgba(255, 255, 255, 0.58);
+      --entry-shadow: 0 18px 55px rgba(15, 23, 42, 0.14);
+    }
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    body {
+      -webkit-font-smoothing: antialiased;
+      background-color: #eef1f6;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(91, 124, 250, 0.16), transparent 24%),
+        radial-gradient(circle at 82% 18%, rgba(18, 28, 58, 0.06), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(91, 124, 250, 0.08), transparent 28%),
+        linear-gradient(180deg, #f8fafc 0%, #eef1f6 58%, #e5eaf2 100%);
+    }
+    .paper-grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--paper-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.24), transparent 82%);
+      opacity: 0.28;
+    }
+    .hero-kicker {
+      letter-spacing: 0.28em;
+    }
+    .kinetic-title {
+      letter-spacing: -0.07em;
+      text-wrap: balance;
+    }
+    .kinetic-title .shift-a {
+      display: inline-block;
+      transform: translateY(-0.16em);
+    }
+    .kinetic-title .shift-b {
+      display: inline-block;
+      transform: translateY(0.12em);
+    }
+    .reader-shell {
+      display: block;
+      min-height: 0;
+    }
+    .timeline-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .timeline-rail {
+      position: absolute;
+      left: calc(380px + 0.75rem);
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(91, 124, 250, 0.5), transparent);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .bento-panel {
+      position: sticky;
+      top: 5.5rem;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.58));
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(22px);
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .bento-card {
+      border: 1px solid rgba(91, 124, 250, 0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.54));
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      backdrop-filter: blur(18px);
+    }
+    .bento-card--wide {
+      grid-column: 1 / -1;
+    }
+    .timeline-feed {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .timeline-feed::before {
+      content: '';
+      position: absolute;
+      left: 0.35rem;
+      top: 0.4rem;
+      bottom: 1rem;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(91, 124, 250, 0.12), rgba(91, 124, 250, 0.52), rgba(91, 124, 250, 0.12));
+    }
+    .entry-shell {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-height: 0;
+      height: auto;
+      margin: 0 0 1rem;
+      padding-left: 0.4rem;
+    }
+    .entry-shell::before {
+      content: '';
+      position: absolute;
+      left: -1.62rem;
+      top: 2rem;
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #5b7cfa, #9db2ff);
+      box-shadow: 0 0 0 6px rgba(91, 124, 250, 0.12);
+      z-index: 2;
+    }
+    .entry-shell:hover {
+      transform: translateY(-2px);
+    }
+    .entry-shell::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1.8rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0.3));
+      border: 1px solid rgba(255,255,255,0.54);
+      box-shadow: var(--entry-shadow);
+      backdrop-filter: blur(22px);
+      pointer-events: none;
+    }
+    .entry-shell > * {
+      position: relative;
+      z-index: 1;
+    }
+    .prose {
+      color: inherit;
+      line-height: 1.72;
+    }
+    .prose p {
+      margin-bottom: 1rem;
+    }
+    .prose ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .prose h1, .prose h2, .prose h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      color: inherit;
+      line-height: 1.02;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.045em;
+    }
+    .prose a {
+      color: #2f4ee6;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    .prose img {
+      border-radius: 0.8rem;
+      max-width: 100%;
+      height: auto;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .prose blockquote {
+      border-left: 2px solid rgba(91, 124, 250, 0.45);
+      padding-left: 1rem;
+      opacity: 0.92;
+      color: inherit;
+    }
+    .glass-panel {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(22px);
+    }
+    .metric-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      inset: -40% auto auto -12%;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(91,124,250,0.16), transparent 68%);
+      pointer-events: none;
+    }
+    .lead-panel {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+      width: 100%;
+      min-height: calc(100dvh - 9.5rem);
+      scroll-snap-align: start;
+      background: linear-gradient(180deg, rgba(13, 18, 31, 0.96), rgba(21, 29, 47, 0.92));
+      color: #eff4ff;
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .timeline-column {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: 0 !important;
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .entry-full {
+      max-height: none;
+      overflow: visible;
+      column-width: auto;
+      column-gap: 0;
+      column-fill: auto;
+      padding-bottom: 0;
+      scrollbar-width: auto;
+    }
+    .entry-full > * {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .tail-panel {
+      width: 100%;
+      scroll-snap-align: end;
+      background: rgba(255,255,255,0.72) !important;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08) !important;
+      border: 1px solid rgba(255,255,255,0.54) !important;
+      grid-column: 2;
+      grid-row: 2;
+    }
+    @media (max-width: 640px) {
+      .kinetic-title .shift-a,
+      .kinetic-title .shift-b {
+        transform: none;
+      }
+      .horizontal-reader {
+        grid-template-columns: 1fr;
+      }
+      .reader-shell {
+        height: auto;
+      }
+      .timeline-rail {
+        display: none;
+      }
+      .lead-panel,
+      .timeline-column,
+      .tail-panel,
+      .entry-shell {
+        grid-column: 1;
+        grid-row: auto;
+        width: 100%;
+      }
+      .lead-panel {
+        position: relative;
+        top: auto;
+        min-height: auto;
+        transition: opacity 180ms ease, transform 180ms ease, filter 180ms ease;
+        will-change: opacity, transform, filter;
+      }
+      .entry-full {
+        max-height: none;
+        column-width: auto;
+      }
+    }
   </style>
 </head>
-<body class="bg-[#eef2f6] dark:bg-[#030014] text-slate-800 dark:text-zinc-50 font-sans min-h-screen">
+<body class="paper-grain min-h-screen bg-canvas-light font-sans text-ink-light">
 
-  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-black/40 backdrop-blur-xl border-b border-white/40 dark:border-white/5">
-    <div class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="/" class="font-display text-xl font-bold tracking-tight hover:text-brand transition-colors">Dario Lanza</a>
-      <a href="/" class="text-sm text-slate-500 dark:text-zinc-400 hover:text-brand transition-colors">← Portfolio</a>
+  <header class="sticky top-0 z-50 border-b border-white/60 bg-white/68 backdrop-blur-2xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-6">
+      <div class="flex items-baseline gap-3">
+        <a href="index.html" class="font-display text-2xl font-semibold tracking-[-0.05em] text-ink-light transition-colors hover:text-[#2f4ee6]">Bitácora</a>
+        <span class="hidden text-[0.68rem] uppercase tracking-[0.3em] text-ink-soft sm:inline">Archivo personal</span>
+      </div>
+      <a href="index.html" class="rounded-full border border-black/10 px-3 py-1.5 text-sm text-ink-soft transition-colors hover:border-[#2f4ee6]/30 hover:text-[#2f4ee6]">Volver al portfolio</a>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-6 pt-28 pb-24">
-    <div class="mb-12">
-      <h1 class="font-display text-4xl font-bold tracking-tight mb-3">Bitácora</h1>
-      <p class="text-slate-500 dark:text-zinc-400">Notas, reflexiones y proceso de trabajo.</p>
-    </div>
-    
-    <div class="space-y-0">
-      
-    <article class="relative pl-8 pb-10 border-l-2 border-brand/30 dark:border-brand/20 last:border-l-0 last:pb-0">
-      <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand/80 border-2 border-white dark:border-[#030014]"></div>
-      <time class="block text-sm font-medium text-brand mb-1">18 de abril, 2026 · 742</time>
-      <h2 class="text-xl font-display font-semibold text-slate-800 dark:text-zinc-100 mb-3">Estamos yendo rumbo al médico y bueno tenemos que hacerle las dos ecografías de corazón y del cuello así que después esperemos poder ir a casa</h2>
-      <div id="extracto-0" class="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-zinc-400">
-        <p>Estamos yendo rumbo al médico y bueno tenemos que hacerle las dos ecografías de corazón y del cuello así que después esperemos poder ir a casa</p>
-<p>![Esta...</p>
+  <main class="mx-auto max-w-7xl px-5 pb-10 pt-8 sm:px-6 lg:px-8">
+    <section class="reader-shell">
+      <div id="reader" class="timeline-layout">
+        <div class="timeline-rail"></div>
+        <aside class="bento-panel rounded-[2rem] p-5 sm:p-6 lg:p-7">
+          <div class="bento-grid">
+            <div class="bento-card bento-card--wide rounded-[1.5rem] p-5 sm:p-6">
+              <p class="hero-kicker text-[0.68rem] font-semibold uppercase text-[#5b7cfa]">Bitácora viva</p>
+              <h1 class="kinetic-title mt-3 font-display text-[3rem] font-semibold leading-[0.9] text-[#111827] sm:text-[3.7rem]">
+                Línea de tiempo
+                <span class="block text-[#5b7cfa]">vertical, moderna</span>
+                y muy limpia
+              </h1>
+              <p class="mt-4 max-w-md text-sm leading-6 text-ink-soft sm:text-[1rem]">
+                Un sistema bento con glassmorphism controlado, foco claro en lectura y progresión vertical de las entradas.
+              </p>
+            </div>
+            <div class="bento-card rounded-[1.5rem] p-4">
+              <p class="text-xs uppercase tracking-[0.22em] text-ink-soft">Actualización</p>
+              <p class="mt-3 text-lg font-semibold tracking-[-0.03em] text-ink-light">12/05/2026 16:23</p>
+            </div>
+            <div class="bento-card bento-card--wide rounded-[1.5rem] p-4">
+              <p class="text-xs uppercase tracking-[0.22em] text-ink-soft">Sistema</p>
+              <p class="mt-3 text-sm leading-6 text-ink-soft">Scroll vertical, tarjetas glass, lectura secuencial y foco en claridad.</p>
+            </div>
+          </div>
+        </aside>
 
+        <section class="timeline-column">
+          <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.24em] text-ink-soft">Línea de tiempo</p>
+              <p class="mt-2 max-w-2xl text-sm leading-6 text-ink-soft">Cada entrada se presenta como una tarjeta glass dentro de una línea de tiempo vertical, con jerarquía clara y espacio respirable.</p>
+            </div>
+            <p id="entries-status" class="text-sm leading-6 text-ink-soft"></p>
+          </div>
+          <div id="entries" class="timeline-feed"></div>
+          <p id="empty-state" class="hidden w-full rounded-[1.5rem] border border-dashed border-black/10 px-6 py-16 text-center text-ink-soft">Todavía no hay entradas publicadas.</p>
+          <div id="load-more-wrap" class="hidden mt-4">
+            <button id="load-more-btn" class="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold text-[#2f4ee6] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#2f4ee6]/30 hover:bg-[#f7f9ff]">
+              Cargar más
+            </button>
+          </div>
+        </section>
       </div>
-      <div id="completo-0" class="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-zinc-400 hidden">
-        <p>Estamos yendo rumbo al médico y bueno tenemos que hacerle las dos ecografías de corazón y del cuello así que después esperemos poder ir a casa</p>
-<p><img src="/bitacora-img/2026/04/20260418-122241.jpg" alt="Estamos yendo rumbo al médico y bueno tenemos que hacerle las dos ecografías de corazón y del cuello así que después esperemos poder ir a casa" /></p>
-
-      </div>
-      <button onclick="toggleEntry(0)" id="btn-0" class="mt-2 text-sm text-brand hover:text-brand-hover font-medium transition-colors">Ver más ↓</button>
-      
-    </article>
-
-    <article class="relative pl-8 pb-10 border-l-2 border-brand/30 dark:border-brand/20 last:border-l-0 last:pb-0">
-      <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand/80 border-2 border-white dark:border-[#030014]"></div>
-      <time class="block text-sm font-medium text-brand mb-1">18 de abril, 2026 · 734</time>
-      <h2 class="text-xl font-display font-semibold text-slate-800 dark:text-zinc-100 mb-3">La chinche El auténtico bicho verde</h2>
-      <div id="extracto-1" class="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-zinc-400">
-        <p>La chinche
-El auténtico bicho verde</p>
-<p><img src="/bitacora-img/2026/04/20260418-121410.jpg" alt="La chinche
-El auténtico bicho verde" /></p>
-
-      </div>
-      <div id="completo-1" class="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-zinc-400 hidden">
-        <p>La chinche
-El auténtico bicho verde</p>
-<p><img src="/bitacora-img/2026/04/20260418-121410.jpg" alt="La chinche
-El auténtico bicho verde" /></p>
-
-      </div>
-      
-      
-    </article>
-
-    <article class="relative pl-8 pb-10 border-l-2 border-brand/30 dark:border-brand/20 last:border-l-0 last:pb-0">
-      <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand/80 border-2 border-white dark:border-[#030014]"></div>
-      <time class="block text-sm font-medium text-brand mb-1">18 de abril, 2026 · 720</time>
-      <h2 class="text-xl font-display font-semibold text-slate-800 dark:text-zinc-100 mb-3">A ver primera entrada</h2>
-      <div id="extracto-2" class="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-zinc-400">
-        <p>Probemos foto
-Nop no se puede adjuntar foto</p>
-
-      </div>
-      <div id="completo-2" class="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-zinc-400 hidden">
-        <p>Probemos foto
-Nop no se puede adjuntar foto</p>
-
-      </div>
-      
-      
-    </article>
-    </div>
+    </section>
   </main>
 
-  <footer class="text-center text-xs text-zinc-500 dark:text-zinc-600 pb-8">
-    Actualizado: 18/04/2026 12:24
+  <footer class="px-5 pb-8 pt-2 text-center text-xs text-ink-soft sm:px-6">
+    Actualizado: 12/05/2026 16:23
   </footer>
 
+  <template id="entry-template">
+    <article class="entry-shell rounded-[1.8rem] p-5 sm:p-6 lg:p-7">
+      <div class="relative flex h-full flex-col gap-4">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="entry-date text-[0.76rem] font-semibold uppercase tracking-[0.24em] text-[#5b7cfa]"></p>
+            <h2 class="entry-title mt-3 max-w-[20ch] font-display text-2xl leading-[0.96] tracking-[-0.055em] text-ink-light sm:text-[2.2rem]"></h2>
+          </div>
+          <div class="entry-number rounded-full border border-black/10 bg-white/70 px-3 py-1 text-[0.68rem] uppercase tracking-[0.24em] text-[#5b7cfa]"></div>
+        </div>
+        <div class="entry-extract prose max-w-none text-[1rem] text-ink-soft sm:text-[1.03rem]"></div>
+        <div class="entry-full prose hidden max-w-none text-[1rem] text-ink-soft sm:text-[1.03rem]"></div>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button class="entry-toggle hidden rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[#2f4ee6] transition duration-200 hover:-translate-y-0.5 hover:border-[#2f4ee6]/30 hover:bg-[#f7f9ff]">
+            Ver más
+          </button>
+          <p class="entry-edited hidden text-xs uppercase tracking-[0.18em] text-ink-soft"></p>
+        </div>
+      </div>
+    </article>
+  </template>
+
   <script>
-    function toggleEntry(idx) {
-      var extracto = document.getElementById('extracto-' + idx);
-      var completo = document.getElementById('completo-' + idx);
-      var btn = document.getElementById('btn-' + idx);
+    const PAGE_SIZE = 10;
+    const entryCache = new Map();
+    let entriesIndex = [];
+    let renderedCount = 0;
+    const reader = document.getElementById('reader');
+    const leadPanel = document.querySelector('.lead-panel');
+    const isMobileViewport = window.matchMedia('(max-width: 640px)').matches;
+    let mobileFadeRaf = null;
+
+    async function loadEntryContent(entryId) {
+      if (entryCache.has(entryId)) {
+        return entryCache.get(entryId);
+      }
+
+      const response = await fetch(`bitacora-data/${entryId}.json`, {
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`No se pudo cargar la entrada ${entryId}`);
+      }
+
+      const payload = await response.json();
+      entryCache.set(entryId, payload);
+      return payload;
+    }
+
+    function updateLoadMoreVisibility() {
+      const status = document.getElementById('entries-status');
+      status.textContent = entriesIndex.length
+        ? `Mostrando ${renderedCount} de ${entriesIndex.length}`
+        : '';
+      document.getElementById('load-more-wrap').classList.toggle('hidden', renderedCount >= entriesIndex.length && entriesIndex.length > 0);
+    }
+
+    function createEntryMarkup(entry, idx) {
+      const template = document.getElementById('entry-template');
+      const article = template.content.firstElementChild.cloneNode(true);
+      const extracto = article.querySelector('.entry-extract');
+      const completo = article.querySelector('.entry-full');
+      const boton = article.querySelector('.entry-toggle');
+      const editado = article.querySelector('.entry-edited');
+      const numero = article.querySelector('.entry-number');
+
+      article.dataset.idx = String(idx);
+      article.dataset.entryId = entry.id;
+      numero.textContent = `#${String(idx + 1).padStart(2, '0')}`;
+      article.querySelector('.entry-date').textContent = entry.fecha_display;
+      article.querySelector('.entry-title').textContent = entry.titulo;
+      extracto.id = `extracto-${idx}`;
+      completo.id = `completo-${idx}`;
+      extracto.innerHTML = entry.extracto_html;
+
+      if (entry.has_more) {
+        boton.id = `btn-${idx}`;
+        boton.classList.remove('hidden');
+        boton.addEventListener('click', () => toggleEntry(idx, entry.id));
+      }
+
+      if (entry.editado) {
+        editado.textContent = `Editado ${entry.editado}`;
+        editado.classList.remove('hidden');
+      }
+
+      return article;
+    }
+
+    function renderNextPage() {
+      const container = document.getElementById('entries');
+      const nextEntries = entriesIndex.slice(renderedCount, renderedCount + PAGE_SIZE);
+
+      nextEntries.forEach((entry, localIndex) => {
+        container.appendChild(createEntryMarkup(entry, renderedCount + localIndex));
+      });
+
+      renderedCount += nextEntries.length;
+      updateLoadMoreVisibility();
+    }
+
+    async function loadEntriesIndex() {
+      const response = await fetch('bitacora-data/index.json', {
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error('No se pudo cargar el índice');
+      }
+
+      entriesIndex = await response.json();
+      document.getElementById('empty-state').classList.toggle('hidden', entriesIndex.length !== 0);
+      if (entriesIndex.length > 0) {
+        renderNextPage();
+      }
+      updateLoadMoreVisibility();
+    }
+
+    function updateMobileHeroFade() {
+      if (!leadPanel || !isMobileViewport) {
+        return;
+      }
+
+      const fadeDistance = 220;
+      const progress = Math.min(1, Math.max(0, window.scrollY / fadeDistance));
+      const opacity = 1 - progress;
+      const translateY = -progress * 28;
+      const scale = 1 - progress * 0.02;
+
+      leadPanel.style.opacity = String(opacity);
+      leadPanel.style.transform = `translateY(${translateY}px) scale(${scale})`;
+      leadPanel.style.filter = `blur(${progress * 1.8}px)`;
+      leadPanel.style.pointerEvents = progress > 0.9 ? 'none' : 'auto';
+    }
+
+    function scheduleMobileHeroFade() {
+      if (!isMobileViewport || mobileFadeRaf !== null) {
+        return;
+      }
+
+      mobileFadeRaf = window.requestAnimationFrame(() => {
+        mobileFadeRaf = null;
+        updateMobileHeroFade();
+      });
+    }
+
+    async function toggleEntry(idx, entryId) {
+      const extracto = document.getElementById('extracto-' + idx);
+      const completo = document.getElementById('completo-' + idx);
+      const btn = document.getElementById('btn-' + idx);
       if (completo.classList.contains('hidden')) {
+        if (!completo.dataset.loaded) {
+          btn.disabled = true;
+          btn.textContent = 'Cargando...';
+          try {
+            const payload = await loadEntryContent(entryId);
+            completo.innerHTML = payload.html;
+            completo.dataset.loaded = 'true';
+          } catch (error) {
+            completo.innerHTML = '<p class="text-sm text-red-500">No se pudo cargar esta nota.</p>';
+            completo.dataset.loaded = 'error';
+          } finally {
+            btn.disabled = false;
+          }
+        }
         extracto.classList.add('hidden');
         completo.classList.remove('hidden');
         btn.textContent = 'Ver menos ↑';
@@ -138,6 +574,13 @@ Nop no se puede adjuntar foto</p>
         btn.textContent = 'Ver más ↓';
       }
     }
+
+    loadEntriesIndex().catch(() => {
+      document.getElementById('empty-state').classList.remove('hidden');
+    });
+    updateMobileHeroFade();
+    window.addEventListener('scroll', scheduleMobileHeroFade, { passive: true });
+    window.addEventListener('resize', updateMobileHeroFade);
   </script>
 </body>
 </html>

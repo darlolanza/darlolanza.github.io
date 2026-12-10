@@ -1,0 +1,9 @@
+{
+  "name": "darlolanza-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio estático de dariolanza.ar y darlingush.com.ar",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

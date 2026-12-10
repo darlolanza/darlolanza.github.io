@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U LOCKER | Infraestructura de Custodia Inteligente</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            black: 'var(--brand-black)',
+                            dark: 'var(--brand-dark)',
+                            gray: 'var(--brand-gray)',
+                            lightGray: 'var(--brand-lightGray)',
+                            textMuted: 'var(--brand-textMuted)',
+                            red: 'var(--brand-red)',
+                            redHover: 'var(--brand-redHover)',
+                            accent: 'var(--brand-accent)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --brand-black: #0A0A0A;
+            --brand-dark: #121212;
+            --brand-gray: #1A1A1A;
+            --brand-lightGray: #262626;
+            --brand-textMuted: #9E9E9E;
+            --brand-red: #FF1F2B;
+            --brand-redHover: #E0121D;
+            --brand-accent: #FF4D55;
+            --text-color: #FFFFFF;
+            --bg-glow: radial-gradient(circle at 50% 50%, rgba(255, 31, 43, 0.08) 0%, transparent 60%);
+            --scrollbar-track: #0A0A0A;
+            --scrollbar-thumb: #262626;
+            --header-bg: rgba(10, 10, 10, 0.8);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --border-color-strong: rgba(255, 255, 255, 0.1);
+            --white-const: #FFFFFF;
+            --white-invert: #FFFFFF;
+            --white-invert-hover: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-bg-hover: rgba(255, 255, 255, 0.1);
+            --pre-bg: #0A0A0A;
+        }
+
+        :root.light-mode {
+            --brand-black: #F9FAFB;
+            --brand-dark: #F3F4F6;
+            --brand-gray: #FFFFFF;
+            --brand-lightGray: #E5E7EB;
+            --brand-textMuted: #4B5563;
+            --brand-red: #FF1F2B;
+            --brand-redHover: #E0121D;
+            --brand-accent: #FF4D55;
+            --text-color: #111827;
+            --bg-glow: radial-gradient(circle at 50% 50%, rgba(255, 31, 43, 0.04) 0%, transparent 60%);
+            --scrollbar-track: #F9FAFB;
+            --scrollbar-thumb: #D1D5DB;
+            --header-bg: rgba(249, 250, 251, 0.8);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-color-strong: rgba(0, 0, 0, 0.15);
+            --white-const: #FFFFFF;
+            --white-invert: #111827;
+            --white-invert-hover: #FF1F2B;
+            --glass-bg: rgba(0, 0, 0, 0.03);
+            --glass-bg-hover: rgba(0, 0, 0, 0.06);
+            --pre-bg: #F3F4F6;
+        }
+
+        body {
+            color: var(--text-color);
+            background-color: var(--brand-black);
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+
+        /* Overrides para compatibilidad con light mode */
+        header {
+            background-color: var(--header-bg) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        /* Iconos de tema */
+        :root.light-mode .light-icon {
+            display: none;
+        }
+
+        :root.light-mode .dark-icon {
+            display: block;
+        }
+
+        :root:not(.light-mode) .light-icon {
+            display: block;
+        }
+
+        :root:not(.light-mode) .dark-icon {
+            display: none;
+        }
+
+        /* Transiciones fluidas con cubic-bezier de alto rendimiento */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            filter: blur(8px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity, filter;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Estilos personalizados para barra de scroll premium */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF1F2B;
+        }
+
+        /* Efecto de brillo de fondo */
+        .radial-glow {
+            background: var(--bg-glow);
+        }
+
+        .accent-gradient {
+            background: linear-gradient(135deg, #FF1F2B 0%, #FF6B74 100%);
+        }
+
+        /* Slide Mode Styles */
+        .slide-section {
+            scroll-snap-align: start;
+        }
+
+        /* Simulación de monitor y leds */
+        .led-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.9);
+            }
+        }
+
+        /* Clases auxiliares para adaptar bordes y fondos de Tailwind */
+        :root.light-mode .border-white\/5 {
+            border-color: var(--border-color);
+        }
+
+        :root.light-mode .border-white\/10 {
+            border-color: var(--border-color-strong);
+        }
+
+        :root.light-mode .bg-white\/5 {
+            background-color: var(--glass-bg);
+        }
+
+        :root.light-mode .bg-white\/10 {
+            background-color: var(--glass-bg-hover);
+        }
+
+        :root.light-mode .bg-brand-black\/50 {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        :root.light-mode .bg-brand-black\/40 {
+            background-color: rgba(0, 0, 0, 0.04);
+        }
+
+        :root.light-mode .bg-brand-gray\/60 {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        :root.light-mode .hover\:bg-white\/10:hover {
+            background-color: var(--glass-bg-hover);
+        }
+
+        :root.light-mode .hover\:border-white\/10:hover {
+            border-color: var(--border-color-strong);
+        }
+
+        :root.light-mode .bg-brand-dark {
+            background-color: var(--brand-dark);
+        }
+
+        :root.light-mode .bg-brand-black {
+            background-color: var(--brand-black);
+        }
+
+        :root.light-mode .bg-brand-gray {
+            background-color: var(--brand-gray);
+        }
+
+        /* Adaptabilidad de textos en modo claro */
+        :root.light-mode .text-white {
+            color: var(--text-color) !important;
+        }
+
+        /* Excepciones de elementos que deben retener texto blanco */
+        :root.light-mode .bg-brand-red .text-white,
+        :root.light-mode .bg-brand-redHover .text-white,
+        :root.light-mode button.bg-brand-red .text-white,
+        :root.light-mode a.bg-brand-red .text-white,
+        :root.light-mode .group:hover .group-hover\:text-white {
+            color: #FFFFFF !important;
+        }
+
+        /* Hover de links de navegación en header y footer */
+        :root.light-mode .hover\:text-white:hover {
+            color: var(--brand-red) !important;
+        }
+
+        /* Corregir visibilidad del input range en modo claro */
+        :root.light-mode input[type="range"] {
+            background-color: var(--brand-lightGray) !important;
+        }
+
+        /* Estilos para Modo Presentación */
+        body.presentation-active .slide-section {
+            scroll-snap-align: start;
+            height: 100vh !important;
+            min-height: 0 !important;
+            overflow-y: auto !important;
+            align-items: flex-start !important;
+            padding-top: 6rem !important;
+            padding-bottom: 2rem !important;
+        }
+
+        @media (min-width: 1024px) {
+            body.presentation-active .slide-section {
+                align-items: center !important;
+                padding-top: 5rem !important;
+                padding-bottom: 0 !important;
+                overflow-y: hidden !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-brand-black text-[var(--white-invert)] font-sans antialiased overflow-x-hidden selection:bg-brand-red selection:text-white">
+
+    <!-- Indicador de Lectura / Progreso de la Presentación -->
+    <div id="progressBar" class="fixed top-0 left-0 h-1 bg-brand-red transition-all duration-300 z-50"
+        style="width: 0%"></div>
+
+    <!-- Navegación Fija Minimalista -->
+    <header
+        class="fixed top-0 w-full z-40 bg-brand-black/80 backdrop-blur-md border-b border-white/5 py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300">
+        <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-brand-red animate-ping absolute"></span>
+            <span class="w-3 h-3 rounded-full bg-brand-red relative"></span>
+            <span class="font-bold tracking-wider text-[var(--white-invert)] text-xl uppercase font-sans whitespace-nowrap">U <span
+                    class="text-brand-red">LOCKER</span></span>
+            <span
+                class="hidden md:inline-block text-[10px] uppercase tracking-widest text-brand-textMuted border border-white/10 px-2 py-0.5 rounded ml-2">Patagonia</span>
+        </div>
+
+        <!-- Navegación de secciones (Escritorio) -->
+        <nav
+            class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-widest font-semibold text-brand-textMuted">
+            <a href="#intro" class="hover:text-[var(--white-invert-hover)] transition-colors duration-200">Desafío</a>
+            <a href="#pilares" class="hover:text-[var(--white-invert-hover)] transition-colors duration-200">4
+                Pilares</a>
+            <a href="#flujo"
+                class="hover:text-[var(--white-invert-hover)] transition-colors duration-200">Arquitectura</a>
+            <a href="#beneficios"
+                class="hover:text-[var(--white-invert-hover)] transition-colors duration-200">Beneficios</a>
+            <a href="#alianza" class="hover:text-[var(--white-invert-hover)] transition-colors duration-200">Alianza
+                B2B</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <!-- Botón Dark/Light Mode -->
+            <button id="themeToggle"
+                class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300"
+                title="Cambiar tema">
+                <i class="fa-solid fa-sun text-amber-400 hidden dark-icon"></i>
+                <i class="fa-solid fa-moon text-indigo-400 light-icon"></i>
+            </button>
+            <!-- Botón Modo Presentación (Slides) -->
+            <button id="togglePresentation"
+                class="bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-2 sm:px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-play text-brand-red"></i> <span class="hidden sm:inline">Modo Presentación</span><span class="inline sm:hidden">Presentación</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Controles flotantes del Modo Presentación (Ocultos por defecto) -->
+    <div id="presentationControls"
+        class="fixed bottom-6 right-6 z-50 bg-brand-gray/90 border border-white/10 backdrop-blur-md p-3 rounded-xl flex items-center gap-4 shadow-2xl transition-all duration-500 translate-y-24 opacity-0 pointer-events-none">
+        <span class="text-xs font-mono text-brand-textMuted px-2" id="slideIndicator">1 / 6</span>
+        <div class="flex gap-1">
+            <button id="prevSlide"
+                class="w-10 h-10 rounded-lg bg-white/5 hover:bg-brand-red transition-all duration-200 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <button id="nextSlide"
+                class="w-10 h-10 rounded-lg bg-white/5 hover:bg-brand-red transition-all duration-200 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+        <button id="exitPresentation"
+            class="text-xs text-brand-textMuted hover:text-brand-red transition-colors duration-200 px-2"
+            title="Salir de Modo Presentación">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Contenedor Principal (Habilita Scroll Snapping en Modo Presentación) -->
+    <main id="mainContainer" class="relative transition-all duration-500">
+
+        <!-- HERO / PORTADA -->
+        <section id="hero"
+            class="slide-section min-h-screen relative flex items-center justify-center overflow-hidden pt-20">
+            <!-- Glow background -->
+            <div class="absolute inset-0 radial-glow z-0"></div>
+
+            <div
+                class="container mx-auto px-6 md:px-12 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 flex flex-col justify-center text-left space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 bg-brand-red/10 border border-brand-red/30 px-3 py-1 rounded-full text-brand-red text-xs font-semibold tracking-wider uppercase w-fit">
+                        <i class="fa-solid fa-microchip"></i> Custodia de Nivel Corporativo
+                    </div>
+                    <h1 class="text-4xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-none">
+                        Infraestructura de <br><span class="text-transparent bg-clip-text accent-gradient">Custodia
+                            Inteligente</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-brand-textMuted font-light max-w-xl">
+                        Sistemas automatizados de resguardo, optimización de espacios y gestión de flujos comerciales.
+                        Despreocúpese de la carga física.
+                    </p>
+
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                        <a href="#intro"
+                            class="bg-brand-red hover:bg-brand-redHover transition-all duration-300 px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-3 group">
+                            Descubrir Propuesta
+                            <i
+                                class="fa-solid fa-arrow-down transition-transform duration-300 group-hover:translate-y-1"></i>
+                        </a>
+                        <button onclick="smoothScroll('#alianza')"
+                            class="bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2">
+                            Alianzas B2B
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative flex justify-center items-center">
+                    <!-- Imagen de U LOCKER virtual con recuadro y fondo transparente -->
+                    <div
+                        class="relative border border-white/10 rounded-2xl p-0 w-full max-w-sm shadow-2xl transition-all duration-500 hover:border-brand-red/30 flex justify-center items-center bg-transparent overflow-hidden">
+                        <img src="img/locker.png"
+                            alt="U LOCKER Inteligente" class="w-full h-auto object-contain max-h-[500px]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer decorativo del hero -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs text-brand-textMuted animate-bounce cursor-pointer"
+                onclick="smoothScroll('#intro')">
+                <span>Conoce el sistema</span>
+                <i class="fa-solid fa-chevron-down text-brand-red"></i>
+            </div>
+        </section>
+
+        <!-- INTRODUCCIÓN: EL DESAFÍO -->
+        <section id="intro"
+            class="slide-section min-h-screen flex items-center bg-brand-dark relative py-20 border-t border-white/5">
+            <div class="container mx-auto px-6 md:px-12 relative z-10">
+                <div class="reveal max-w-4xl mx-auto space-y-12">
+                    <div class="space-y-4 text-center lg:text-left">
+                        <span class="text-xs font-mono uppercase tracking-widest text-brand-red">// 01. EL DESAFÍO EN
+                            TRÁNSITO</span>
+                        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">
+                            "Más libertad de movimiento, <br><span
+                                class="text-transparent bg-clip-text accent-gradient">menos fricción operativa"</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-6">
+                        <div class="space-y-6 text-brand-textMuted text-base md:text-lg leading-relaxed font-light">
+                            <p>
+                                En entornos de alta concurrencia como oficinas, comercios, hoteles y centros de
+                                transbordo, la gestión física del equipaje o de los activos personales representa un
+                                cuello de botella constante.
+                            </p>
+                            <p class="border-l-2 border-brand-red pl-4 text-white font-medium italic">
+                                La custodia tradicional manual consume recursos de forma insostenible, genera fricciones
+                                y satura las recepciones o puntos de atención al público.
+                            </p>
+                            <p>
+                                <strong class="text-white">U LOCKER</strong> ofrece el único sistema automatizado de
+                                resguardo y custodia en la región. No se trata simplemente de un casillero físico, sino
+                                de una infraestructura tecnológica integrada que automatiza el proceso y garantiza
+                                seguridad de nivel corporativo.
+                            </p>
+                        </div>
+
+                        <!-- Tarjeta interactiva de comparación de fricción -->
+                        <div class="bg-brand-gray border border-white/5 p-6 rounded-2xl space-y-6">
+                            <div class="text-xs font-mono uppercase tracking-wider text-brand-red">// COMPARACIÓN
+                                OPERATIVA</div>
+
+                            <div class="space-y-4">
+                                <div class="bg-brand-black/40 p-4 rounded-xl border border-white/5">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-xs font-semibold text-red-400">Modelo Tradicional</span>
+                                        <i class="fa-solid fa-triangle-exclamation text-red-500"></i>
+                                    </div>
+                                    <ul class="text-xs text-brand-textMuted space-y-1.5 list-disc pl-4">
+                                        <li>Personal dedicado al registro y entrega.</li>
+                                        <li>Llaves físicas con riesgo de extravío.</li>
+                                        <li>Filas de espera y saturación de lobby.</li>
+                                        <li>Cero trazabilidad digital de aperturas.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-brand-red/5 p-4 rounded-xl border border-brand-red/20">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-xs font-semibold text-brand-red">Ecosistema U LOCKER</span>
+                                        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                    </div>
+                                    <ul class="text-xs text-brand-textMuted space-y-1.5 list-disc pl-4">
+                                        <li class="text-white">Operación 100% desatendida y autónoma.</li>
+                                        <li class="text-white">Códigos dinámicos temporales exclusivos.</li>
+                                        <li class="text-white">Liberación de pasillos y recepciones.</li>
+                                        <li class="text-white">Monitoreo e historial digital 24/7.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOS 4 PILARES DEL SISTEMA -->
+        <section id="pilares"
+            class="slide-section min-h-screen flex items-center bg-brand-black relative py-20 border-t border-white/5">
+            <div class="container mx-auto px-6 md:px-12 relative z-10">
+                <div class="space-y-12">
+                    <div class="reveal text-center max-w-2xl mx-auto space-y-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-brand-red">// 02. IDEAS
+                            RECTORAS</span>
+                        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Los 4 Pilares del Sistema</h2>
+                        <p class="text-brand-textMuted font-light">
+                            La base tecnológica y operativa de nuestro modelo de negocio diseñada bajo conceptos de
+                            eficiencia y optimización de recursos.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Pilar 1 -->
+                        <div
+                            class="reveal bg-brand-gray border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-2">
+                            <div class="space-y-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-white group-hover:text-brand-red transition-all">
+                                    Custodia Inteligente</h3>
+                                <p class="text-xs text-brand-textMuted leading-relaxed">
+                                    "Más que espacio físico, es gestión autónoma de activos las 24 horas."
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 space-y-2">
+                                <span class="text-[10px] font-mono tracking-wider text-white block">IMPACTO EN EL
+                                    NEGOCIO</span>
+                                <p class="text-xs text-brand-textMuted font-light">
+                                    Administración inteligente sin depender de personal, llaves o límites de horario
+                                    comercial.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pilar 2 -->
+                        <div class="reveal bg-brand-gray border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-2"
+                            style="transition-delay: 100ms;">
+                            <div class="space-y-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                    <i class="fa-solid fa-fingerprint"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-white group-hover:text-brand-red transition-all">
+                                    Autonomía Total</h3>
+                                <p class="text-xs text-brand-textMuted leading-relaxed">
+                                    "Eliminación absoluta de fricción: Cero personal, cero llaves, 100% digital."
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 space-y-2">
+                                <span class="text-[10px] font-mono tracking-wider text-white block">IMPACTO EN EL
+                                    NEGOCIO</span>
+                                <p class="text-xs text-brand-textMuted font-light">
+                                    Reduce a cero la carga de trabajo, eliminando pérdidas de tiempo en registros y
+                                    entregas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pilar 3 -->
+                        <div class="reveal bg-brand-gray border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-2"
+                            style="transition-delay: 200ms;">
+                            <div class="space-y-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-white group-hover:text-brand-red transition-all">
+                                    Seguridad Tecnológica</h3>
+                                <p class="text-xs text-brand-textMuted leading-relaxed">
+                                    "Trazabilidad integral, encriptación de accesos y monitoreo en tiempo real."
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 space-y-2">
+                                <span class="text-[10px] font-mono tracking-wider text-white block">IMPACTO EN EL
+                                    NEGOCIO</span>
+                                <p class="text-xs text-brand-textMuted font-light">
+                                    Trazabilidad absoluta. Códigos dinámicos temporales exclusivos respaldados con
+                                    videomonitoreo permanente.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pilar 4 -->
+                        <div class="reveal bg-brand-gray border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-2"
+                            style="transition-delay: 300ms;">
+                            <div class="space-y-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                    <i class="fa-solid fa-boxes-stacked"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-white group-hover:text-brand-red transition-all">
+                                    Eficiencia Operativa</h3>
+                                <p class="text-xs text-brand-textMuted leading-relaxed">
+                                    "Escalabilidad modular adaptada a flujos urbanos y corporativos."
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 space-y-2">
+                                <span class="text-[10px] font-mono tracking-wider text-white block">IMPACTO EN EL
+                                    NEGOCIO</span>
+                                <p class="text-xs text-brand-textMuted font-light">
+                                    Respuesta y almacenamiento configurable de gran volumen para equipamientos
+                                    corporativos o comerciales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARQUITECTURA DEL FLUJO U LOCKER (INTERACTIVO) -->
+        <section id="flujo"
+            class="slide-section min-h-screen flex items-center bg-brand-dark relative py-20 border-t border-white/5">
+            <div class="container mx-auto px-6 md:px-12 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <div class="lg:col-span-5 space-y-8">
+                        <div class="reveal space-y-4">
+                            <span class="text-xs font-mono uppercase tracking-widest text-brand-red">// 03. CÓMO OPERA
+                                EL ECOSISTEMA</span>
+                            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Arquitectura del Flujo</h2>
+                            <p class="text-brand-textMuted font-light">
+                                El sistema opera mediante una interfaz intuitiva e integrada de cuatro fases de punta a
+                                punta.
+                            </p>
+                        </div>
+
+                        <!-- Selector de fases interactivo -->
+                        <div class="reveal space-y-3">
+                            <!-- Paso 1 -->
+                            <button onclick="setFlowStep(1)"
+                                class="flow-step-btn w-full text-left p-4 rounded-xl border border-brand-red/40 bg-brand-red/5 transition-all duration-300 flex items-center gap-4 group"
+                                data-step="1">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-brand-red text-white flex items-center justify-center font-bold text-xs font-mono">
+                                    01</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Reserva Digital / Web</h4>
+                                    <p class="text-xs text-brand-textMuted">Gestión remota por parte de la empresa o
+                                        cliente.</p>
+                                </div>
+                            </button>
+                            <!-- Paso 2 -->
+                            <button onclick="setFlowStep(2)"
+                                class="flow-step-btn w-full text-left p-4 rounded-xl border border-white/5 bg-transparent hover:bg-white/5 transition-all duration-300 flex items-center gap-4 group"
+                                data-step="2">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-brand-lightGray text-brand-textMuted flex items-center justify-center font-bold text-xs font-mono group-hover:bg-brand-red group-hover:text-white transition-all">
+                                    02</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Código Dinámico PIN</h4>
+                                    <p class="text-xs text-brand-textMuted">Asignación automática de credenciales
+                                        temporales.</p>
+                                </div>
+                            </button>
+                            <!-- Paso 3 -->
+                            <button onclick="setFlowStep(3)"
+                                class="flow-step-btn w-full text-left p-4 rounded-xl border border-white/5 bg-transparent hover:bg-white/5 transition-all duration-300 flex items-center gap-4 group"
+                                data-step="3">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-brand-lightGray text-brand-textMuted flex items-center justify-center font-bold text-xs font-mono group-hover:bg-brand-red group-hover:text-white transition-all">
+                                    03</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Operación Autónoma 24/7</h4>
+                                    <p class="text-xs text-brand-textMuted">Interacción desatendida y directa con el
+                                        módulo físico.</p>
+                                </div>
+                            </button>
+                            <!-- Paso 4 -->
+                            <button onclick="setFlowStep(4)"
+                                class="flow-step-btn w-full text-left p-4 rounded-xl border border-white/5 bg-transparent hover:bg-white/5 transition-all duration-300 flex items-center gap-4 group"
+                                data-step="4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-brand-lightGray text-brand-textMuted flex items-center justify-center font-bold text-xs font-mono group-hover:bg-brand-red group-hover:text-white transition-all">
+                                    04</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Trazabilidad y Monitoreo</h4>
+                                    <p class="text-xs text-brand-textMuted">Registro centralizado y liberación
+                                        instantánea del casillero.</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pantalla del Simulador de Flujo -->
+                    <div class="lg:col-span-7 flex justify-center">
+                        <div
+                            class="reveal bg-brand-gray border border-white/10 rounded-3xl p-6 md:p-8 w-full max-w-lg shadow-2xl relative overflow-hidden">
+                            <!-- Background pattern -->
+                            <div class="absolute inset-0 radial-glow z-0"></div>
+
+                            <div class="relative z-10 flex flex-col h-full justify-between space-y-6">
+                                <div class="flex justify-between items-center border-b border-white/5 pb-4">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-display text-brand-red"></i>
+                                        <span
+                                            class="text-xs font-mono uppercase tracking-widest text-white">Visualizador
+                                            de Proceso</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] bg-brand-red/10 text-brand-red border border-brand-red/20 px-2.5 py-0.5 rounded font-mono"
+                                        id="simStepIndicator">FASE 1 / RESERVA</span>
+                                </div>
+
+                                <!-- Contenedor dinámico de pantalla -->
+                                <div
+                                    class="bg-brand-black rounded-2xl p-6 border border-white/5 min-h-[300px] flex flex-col justify-center items-center text-center space-y-6">
+
+                                    <!-- Contenido dinámico del simulador -->
+                                    <div id="simContent" class="space-y-4 w-full transition-all duration-300">
+                                        <!-- Paso 1 por defecto -->
+                                        <div class="flex justify-center">
+                                            <div
+                                                class="w-16 h-16 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red text-3xl animate-pulse">
+                                                <i class="fa-solid fa-laptop-code"></i>
+                                            </div>
+                                        </div>
+                                        <h3 class="text-lg font-bold">Reserva a través de la Web</h3>
+                                        <p class="text-sm text-brand-textMuted max-w-sm mx-auto">
+                                            El cliente accede al motor de reservas en línea de U LOCKER o del
+                                            establecimiento para reservar un casillero por el período deseado.
+                                        </p>
+                                        <div
+                                            class="bg-brand-dark p-3 rounded-lg border border-white/5 max-w-xs mx-auto">
+                                            <div class="text-[10px] font-mono text-brand-textMuted">LOG DE PLATAFORMA
+                                            </div>
+                                            <div class="text-xs text-emerald-400 font-mono mt-1">> Reserva
+                                                inicializada...</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Navegación del Simulador -->
+                                <div class="flex justify-between items-center pt-2">
+                                    <button onclick="prevStep()"
+                                        class="text-xs text-brand-textMuted hover:text-white transition-colors flex items-center gap-2">
+                                        <i class="fa-solid fa-arrow-left"></i> Anterior
+                                    </button>
+                                    <button onclick="nextStep()"
+                                        class="bg-brand-red hover:bg-brand-redHover px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-2">
+                                        Siguiente Paso <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFICIOS OPERATIVOS -->
+        <section id="beneficios"
+            class="slide-section min-h-screen flex items-center bg-brand-black relative py-20 border-t border-white/5">
+            <div class="container mx-auto px-6 md:px-12 relative z-10">
+                <div class="space-y-12">
+                    <div class="reveal text-center max-w-2xl mx-auto space-y-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-brand-red">// 04. VALOR AGREGADO Y
+                            EXPERIENCIA</span>
+                        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Beneficios de Experiencia</h2>
+                        <p class="text-brand-textMuted font-light">
+                            La integración de un punto de custodia inteligente mejora la interacción del usuario con el
+                            espacio físico y optimiza las operaciones generales.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Beneficio 1 -->
+                        <div
+                            class="reveal bg-gradient-to-b from-brand-gray to-brand-black border border-white/5 p-8 rounded-3xl space-y-6 hover:border-brand-red/30 transition-all duration-300 group">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-brand-red/10 flex items-center justify-center text-brand-red text-2xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-people-arrows"></i>
+                            </div>
+                            <div class="space-y-3">
+                                <h3 class="text-xl font-bold">Descongestión Total</h3>
+                                <p class="text-sm text-brand-textMuted leading-relaxed font-light">
+                                    Evita la acumulación caótica de maletas o bultos en recepciones, pasillos o áreas de
+                                    atención al público, mejorando sustancialmente el flujo espacial y el diseño
+                                    interior.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Beneficio 2 -->
+                        <div class="reveal bg-gradient-to-b from-brand-gray to-brand-black border border-white/5 p-8 rounded-3xl space-y-6 hover:border-brand-red/30 transition-all duration-300 group"
+                            style="transition-delay: 100ms;">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-brand-red/10 flex items-center justify-center text-brand-red text-2xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div class="space-y-3">
+                                <h3 class="text-xl font-bold">Incremento de Permanencia</h3>
+                                <p class="text-sm text-brand-textMuted leading-relaxed font-light">
+                                    Al liberarse de la carga física, los clientes permanecen mayor tiempo en los locales
+                                    comerciales, interactúan de manera cómoda y aumentan considerablemente su ticket de
+                                    compra promedio.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Beneficio 3 -->
+                        <div class="reveal bg-gradient-to-b from-brand-gray to-brand-black border border-white/5 p-8 rounded-3xl space-y-6 hover:border-brand-red/30 transition-all duration-300 group"
+                            style="transition-delay: 200ms;">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-brand-red/10 flex items-center justify-center text-brand-red text-2xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="space-y-3">
+                                <h3 class="text-xl font-bold">Comodidad y Reputación</h3>
+                                <p class="text-sm text-brand-textMuted leading-relaxed font-light">
+                                    Transforma positivamente la experiencia del usuario final, brindándole una solución
+                                    automatizada de altísima seguridad durante sus horas de transición o Check-In /
+                                    Check-Out.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODELO DE ALIANZA B2B (TARJETAS AMPLIADAS DE VALOR B2B) -->
+        <section id="alianza"
+            class="slide-section min-h-screen flex items-center bg-brand-dark relative py-20 border-t border-white/5">
+            <div class="container mx-auto px-6 md:px-12 relative z-10">
+                <div class="space-y-12">
+                    <div class="reveal text-center max-w-3xl mx-auto space-y-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-brand-red">// 05. MONETIZACIÓN Y
+                            EFICIENCIA DE ESPACIOS</span>
+                        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Alianzas B2B Inteligentes</h2>
+                        <p class="text-brand-textMuted font-light text-lg">
+                            Nuestra propuesta convierte metros cuadrados subutilizados u ociosos en puntos estratégicos
+                            de alta rentabilidad y servicios premium.
+                        </p>
+                    </div>
+
+                    <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                        <!-- Tarjeta 1 -->
+                        <div
+                            class="bg-brand-gray p-8 rounded-3xl border border-white/5 flex flex-col justify-between hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-1">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center text-brand-red text-xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                        <i class="fa-solid fa-chart-line"></i>
+                                    </div>
+                                    <div>
+                                        <span
+                                            class="text-[10px] font-mono tracking-wider text-brand-red uppercase">Infraestructura
+                                            Lista</span>
+                                        <h3 class="text-xl font-bold text-white transition-all">Negocio Probado e
+                                            Inmediato</h3>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 pt-2">
+                                    <p class="text-sm font-semibold text-white/90">Software y hardware testeados con
+                                        despliegue inmediato.</p>
+                                    <p class="text-xs text-brand-textMuted font-light leading-relaxed">
+                                        Sistemas completamente validados en entornos de alta demanda. Nos encargamos del
+                                        soporte técnico y actualizaciones continuas, sin costes de desarrollo ni cargos
+                                        de mantenimiento técnico para el aliado.
+                                    </p>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-[10px] font-mono uppercase tracking-wider text-brand-textMuted">
+                                <span>Tiempo de despliegue</span>
+                                <span class="text-emerald-400 font-bold"><i class="fa-solid fa-bolt"></i> Menos de 48
+                                    hs</span>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 2 -->
+                        <div
+                            class="bg-brand-gray p-8 rounded-3xl border border-white/5 flex flex-col justify-between hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-1">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center text-brand-red text-xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                        <i class="fa-solid fa-handshake"></i>
+                                    </div>
+                                    <div>
+                                        <span
+                                            class="text-[10px] font-mono tracking-wider text-brand-red uppercase">Monetización
+                                            Pasiva</span>
+                                        <h3 class="text-xl font-bold text-white transition-all">Modelo de Revenue Share
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 pt-2">
+                                    <p class="text-sm font-semibold text-white/90">Esquema comercial de rentabilidad
+                                        compartida.</p>
+                                    <p class="text-xs text-brand-textMuted font-light leading-relaxed">
+                                        Obtenga un flujo de ingresos constante derivado directamente de la tasa de uso
+                                        de los casilleros. Su espacio ocioso se convierte en una fuente activa de
+                                        ganancias pasivas.
+                                    </p>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-[10px] font-mono uppercase tracking-wider text-brand-textMuted">
+                                <span>Retorno de inversión</span>
+                                <span class="text-emerald-400 font-bold"><i class="fa-solid fa-chart-line"></i> Día 1 de
+                                    operación</span>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 3 -->
+                        <div
+                            class="bg-brand-gray p-8 rounded-3xl border border-white/5 flex flex-col justify-between hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-1">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center text-brand-red text-xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                        <i class="fa-solid fa-maximize"></i>
+                                    </div>
+                                    <div>
+                                        <span
+                                            class="text-[10px] font-mono tracking-wider text-brand-red uppercase">Optimización
+                                            Física</span>
+                                        <h3 class="text-xl font-bold text-white transition-all">Adaptabilidad Espacial
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 pt-2">
+                                    <p class="text-sm font-semibold text-white/90">Módulos estéticos y altamente
+                                        configurables.</p>
+                                    <p class="text-xs text-brand-textMuted font-light leading-relaxed">
+                                        Diseño premium personalizable y modular que se ajusta a la perfección a los
+                                        requisitos de espacio y tránsito en hoteles, centros corporativos, oficinas,
+                                        comercios o terminales de pasajeros.
+                                    </p>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-[10px] font-mono uppercase tracking-wider text-brand-textMuted">
+                                <span>Estructura</span>
+                                <span class="text-brand-red font-bold">Modulable y escalable</span>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 4 -->
+                        <div
+                            class="bg-brand-gray p-8 rounded-3xl border border-white/5 flex flex-col justify-between hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-1">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center text-brand-red text-xl group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                                        <i class="fa-solid fa-user-slash"></i>
+                                    </div>
+                                    <div>
+                                        <span
+                                            class="text-[10px] font-mono tracking-wider text-brand-red uppercase">Operación
+                                            Desatendida</span>
+                                        <h3 class="text-xl font-bold text-white transition-all">Cero Costos de Personal
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 pt-2">
+                                    <p class="text-sm font-semibold text-white/90">Gestión de custodia 100% autónoma.
+                                    </p>
+                                    <p class="text-xs text-brand-textMuted font-light leading-relaxed">
+                                        Elimine la necesidad de personal dedicado a la entrega de llaves o registros de
+                                        equipaje. La interacción se realiza directamente a través de nuestra interfaz
+                                        inteligente temporal.
+                                    </p>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-[10px] font-mono uppercase tracking-wider text-brand-textMuted">
+                                <span>Carga Operativa</span>
+                                <span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i>
+                                    Totalmente autónomo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CIERRE Y FOOTER -->
+        <section id="footer"
+            class="slide-section min-h-screen flex flex-col justify-between bg-brand-black relative pt-24 pb-12 border-t border-white/5">
+            <!-- Glow effect patagonia deep dark -->
+            <div
+                class="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-brand-red/5 to-transparent z-0 pointer-events-none">
+            </div>
+
+            <div class="container mx-auto px-6 md:px-12 relative z-10 my-auto">
+                <div class="reveal max-w-4xl mx-auto text-center space-y-8">
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-red">// 06. ALIANZAS DE
+                        INFRAESTRUCTURA</span>
+                    <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-none">
+                        Optimicemos sus espacios y potenciemos la experiencia de sus clientes.
+                    </h2>
+                    <p class="text-lg md:text-xl text-brand-textMuted font-light max-w-2xl mx-auto">
+                        Súmese al estándar tecnológico de vanguardia. Diseñemos una alianza adaptada a su locación y
+                        escala de flujos comerciales.
+                    </p>
+
+                    <!-- Patagonia / Localización Badges -->
+                    <div
+                        class="pt-4 flex flex-wrap justify-center gap-4 text-xs font-mono text-brand-textMuted uppercase">
+                        <span class="bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-brand-red"></i> Ushuaia, Patagonia Argentina
+                        </span>
+                        <span class="bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2">
+                            <i class="fa-solid fa-microchip text-brand-red"></i> Tecnología Regional Única
+                        </span>
+                    </div>
+
+                    <!-- Formulario de contacto integrado rápido -->
+                    <div class="max-w-md mx-auto pt-8">
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)"
+                            class="bg-brand-gray border border-white/5 p-4 rounded-2xl flex flex-col sm:flex-row gap-2">
+                            <input type="email" placeholder="Su correo corporativo" required
+                                class="flex-1 bg-brand-black/80 border border-white/5 focus:border-brand-red focus:outline-none px-4 py-3 rounded-xl text-sm transition-all">
+                            <button type="submit"
+                                class="bg-brand-red hover:bg-brand-redHover text-white font-bold uppercase tracking-wider text-xs px-6 py-3 rounded-xl transition-all">
+                                Solicitar Alianza
+                            </button>
+                        </form>
+                        <div id="formSuccess" class="hidden mt-3 text-xs text-emerald-400 font-mono transition-all">
+                            ✓ Mensaje recibido. Nos comunicaremos de inmediato desde Ushuaia.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer legal metadata -->
+            <div
+                class="container mx-auto px-6 md:px-12 relative z-10 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-brand-textMuted">
+                <div>
+                    © 2026 U LOCKER. Todos los derechos reservados.
+                </div>
+                <div class="flex gap-4">
+                    <a href="https://ulocker.ar" target="_blank"
+                        class="hover:text-white transition-colors">ulocker.ar</a>
+                    <span>•</span>
+                    <span class="text-brand-textMuted">Sistemas de Custodia Inteligente</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JS Logic -->
+    <script>
+        // CONFIGURACIÓN DE INTERSECTION OBSERVER PARA REVELAR ELEMENTOS CON EFECTO CUBIC-BEZIER
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        // Una vez activo, dejamos de observarlo para rendimiento
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1, // Se activa apenas entre el 10% del elemento en el viewport
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealObserver.observe(reveal);
+            });
+
+            // Actualizar barra de progreso al hacer scroll
+            window.addEventListener("scroll", updateProgressBar);
+            updateProgressBar();
+        });
+
+        // BARRA DE PROGRESO DE LECTURA
+        function updateProgressBar() {
+            const h = document.documentElement;
+            const b = document.body;
+            const st = 'scrollTop';
+            const sh = 'scrollHeight';
+            const percent = (h[st] || b[st]) / ((h[sh] || b[sh]) - h.clientHeight) * 100;
+            document.getElementById("progressBar").style.width = percent + "%";
+        }
+
+        // SCROLL SUAVE PERSONALIZADO
+        function smoothScroll(targetSelector) {
+            const target = document.querySelector(targetSelector);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // SIMULADOR DE LOCKER HERO INTERACTIVO
+        let demoLocked = false;
+        function triggerDemoLocker() {
+            const status = document.getElementById("demoLockerStatus");
+            const bar = document.getElementById("demoLockerBar");
+            const door = document.getElementById("demoLockerDoor");
+            const msg = document.getElementById("screenMsg");
+
+            if (!demoLocked) {
+                // Abrir
+                status.innerText = "ABIERTO";
+                status.className = "text-[10px] text-emerald-400 font-mono font-semibold animate-pulse";
+                bar.style.width = "100%";
+                bar.className = "w-full h-full bg-emerald-500 transition-all duration-700";
+                door.className = "h-28 bg-brand-black/50 border border-emerald-500 rounded-lg p-3 relative flex flex-col justify-between group cursor-pointer transition-all";
+                msg.innerText = "> Puerta 02 Liberada. Guarde pertenencias.";
+                demoLocked = true;
+            } else {
+                // Cerrar
+                status.innerText = "OCUPADO";
+                status.className = "text-[10px] text-brand-red font-mono font-semibold";
+                bar.style.width = "100%";
+                bar.className = "w-full h-full bg-brand-red transition-all duration-700";
+                door.className = "h-28 bg-brand-black/50 border border-brand-red rounded-lg p-3 relative flex flex-col justify-between group cursor-pointer transition-all";
+                msg.innerText = "> Módulo 02 Asegurado. Código generado.";
+                demoLocked = false;
+            }
+        }
+
+        // SIMULADOR DE FLUJO DE 4 PASOS
+        let currentFlowStep = 1;
+        const flowStepsData = {
+            1: {
+                title: "Reserva Digital / Web",
+                desc: "El cliente o el operador de la empresa ingresa al sistema y pre-reserva un casillero por el período deseado.",
+                log: "> Reserva inicializada en línea...\n> Canal: API Web corporativo.",
+                icon: "fa-laptop-code",
+                indicator: "FASE 1 / RESERVA"
+            },
+            2: {
+                title: "Código Dinámico PIN",
+                desc: "Se emiten de forma instantánea credenciales exclusivas y un código PIN de seguridad temporal que sólo será válido durante el período asignado.",
+                log: "> Generando algoritmo PIN temporal...\n> Acceso encriptado AES-256.",
+                icon: "fa-key",
+                indicator: "FASE 2 / ACCESO"
+            },
+            3: {
+                title: "Operación Autónoma 24/7",
+                desc: "El usuario interactúa directamente con el panel físico de U LOCKER sin personal dedicado. Se introduce el PIN y se realiza el guardado sin fricciones.",
+                log: "> Pin correcto recibido.\n> Cerradura desactivada. Puerta liberada.",
+                icon: "fa-door-open",
+                indicator: "FASE 3 / AUTONOMÍA"
+            },
+            4: {
+                title: "Trazabilidad y Monitoreo",
+                desc: "Al completarse el uso, el locker se libera de forma automática para la siguiente reserva, y todo el ciclo se registra en tiempo real para auditoría corporativa.",
+                log: "> Estado de módulo: LIBRE.\n> Log de seguridad guardado en la nube.",
+                icon: "fa-shield-halved",
+                indicator: "FASE 4 / AUDITORÍA"
+            }
+        };
+
+        function setFlowStep(step) {
+            currentFlowStep = step;
+            updateFlowUI();
+        }
+
+        function nextStep() {
+            currentFlowStep = currentFlowStep < 4 ? currentFlowStep + 1 : 1;
+            updateFlowUI();
+        }
+
+        function prevStep() {
+            currentFlowStep = currentFlowStep > 1 ? currentFlowStep - 1 : 4;
+            updateFlowUI();
+        }
+
+        function updateFlowUI() {
+            const data = flowStepsData[currentFlowStep];
+
+            // Actualizar botones de selector
+            document.querySelectorAll(".flow-step-btn").forEach(btn => {
+                const stepNum = parseInt(btn.getAttribute("data-step"));
+                const numBox = btn.querySelector("div");
+                if (stepNum === currentFlowStep) {
+                    btn.className = "flow-step-btn w-full text-left p-4 rounded-xl border border-brand-red/40 bg-brand-red/5 transition-all duration-300 flex items-center gap-4 group";
+                    numBox.className = "w-8 h-8 rounded-full bg-brand-red text-white flex items-center justify-center font-bold text-xs font-mono";
+                } else {
+                    btn.className = "flow-step-btn w-full text-left p-4 rounded-xl border border-white/5 bg-transparent hover:bg-white/5 transition-all duration-300 flex items-center gap-4 group";
+                    numBox.className = "w-8 h-8 rounded-full bg-brand-lightGray text-brand-textMuted flex items-center justify-center font-bold text-xs font-mono group-hover:bg-brand-red group-hover:text-white transition-all";
+                }
+            });
+
+            // Actualizar contenido visual de simulación
+            const content = document.getElementById("simContent");
+            content.style.opacity = 0;
+            setTimeout(() => {
+                content.innerHTML = `
+                    <div class="flex justify-center">
+                        <div class="w-16 h-16 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red text-3xl animate-pulse">
+                            <i class="fa-solid ${data.icon}"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold">${data.title}</h3>
+                    <p class="text-sm text-brand-textMuted max-w-sm mx-auto">
+                        ${data.desc}
+                    </p>
+                    <div class="bg-brand-dark p-3 rounded-lg border border-white/5 max-w-xs mx-auto text-left">
+                        <div class="text-[10px] font-mono text-brand-textMuted">LOG DE PLATAFORMA</div>
+                        <pre class="text-[10px] text-emerald-400 font-mono mt-1 whitespace-pre-line">${data.log}</pre>
+                    </div>
+                `;
+                content.style.opacity = 1;
+            }, 150);
+
+            document.getElementById("simStepIndicator").innerText = data.indicator;
+        }
+
+        // CALCULADORA INTERACTIVA B2B
+        let currentEstablecimientoMultiplier = 15; // default hotel
+
+        function setEstablecimiento(type, multiplier) {
+            currentEstablecimientoMultiplier = multiplier;
+
+            // Actualizar UI de botones
+            document.querySelectorAll(".est-btn").forEach(btn => {
+                if (btn.id === `btnEst_${type}`) {
+                    btn.className = "est-btn p-3 rounded-xl border border-brand-red bg-brand-red/10 text-xs font-bold text-brand-red transition-all";
+                } else {
+                    btn.className = "est-btn p-3 rounded-xl border border-white/5 bg-brand-black/40 text-xs font-bold text-brand-textMuted hover:border-white/10 transition-all";
+                }
+            });
+
+            updateCalculadora();
+        }
+
+        function updateCalculadora() {
+            const slider = document.getElementById("lockerCount");
+            const count = parseInt(slider.value);
+
+            // Actualizar contador visual
+            document.getElementById("lockerCountVal").innerText = `${count} Módulos`;
+
+            // Estimaciones métricas
+            const freedSpaceSqM = (count * 0.12).toFixed(1); // 0.12 m² por casillero en promedio optimizado de alta densidad
+            const savedTimeHrs = Math.round(count * 3.7); // horas estimadas de atención de recepción ahorradas
+            const estimatedUsd = count * currentEstablecimientoMultiplier * 2.5; // fórmula estimada de ingresos pasivos
+
+            document.getElementById("freedSpace").innerText = `~${freedSpaceSqM} m²`;
+            document.getElementById("savedTime").innerText = `~${savedTimeHrs} Hs/mes`;
+            document.getElementById("estimatedRevenue").innerText = `USD $${Math.round(estimatedUsd)}`;
+        }
+
+        // CONTROL DE FORMULARIO DE ALIANZA
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const input = event.target.querySelector('input');
+            if (input.value) {
+                document.getElementById("formSuccess").classList.remove("hidden");
+                input.value = '';
+                setTimeout(() => {
+                    document.getElementById("formSuccess").classList.add("hidden");
+                }, 5000);
+            }
+        }
+
+        // MODO PRESENTACIÓN (ESTILO SLIDES PITCH DECK)
+        let isPresentationMode = false;
+        const sections = ["#hero", "#intro", "#pilares", "#flujo", "#beneficios", "#alianza", "#footer"];
+        let currentSlideIndex = 0;
+
+        const toggleBtn = document.getElementById("togglePresentation");
+        const presentationControls = document.getElementById("presentationControls");
+        const mainContainer = document.getElementById("mainContainer");
+
+        toggleBtn.addEventListener("click", () => {
+            isPresentationMode = !isPresentationMode;
+            if (isPresentationMode) {
+                enterPresentationMode();
+            } else {
+                exitPresentationMode();
+            }
+        });
+
+        document.getElementById("exitPresentation").addEventListener("click", () => {
+            isPresentationMode = false;
+            exitPresentationMode();
+        });
+
+        function enterPresentationMode() {
+            // Activar snap scroll en el HTML y body para navegación perfecta
+            document.documentElement.style.scrollSnapType = "y mandatory";
+            document.body.style.scrollSnapType = "y mandatory";
+            document.body.classList.add("presentation-active");
+
+            // Mostrar controles de navegación de slides
+            presentationControls.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+
+            // Actualizar texto del botón
+            toggleBtn.innerHTML = `<i class="fa-solid fa-stop text-brand-red"></i> <span class="hidden sm:inline">Salir Modo Presentación</span><span class="inline sm:hidden">Salir</span>`;
+
+            // Ir al slide actual
+            currentSlideIndex = 0;
+            goToSlide(currentSlideIndex);
+        }
+
+        function exitPresentationMode() {
+            // Remover snap scroll
+            document.documentElement.style.scrollSnapType = "none";
+            document.body.style.scrollSnapType = "none";
+            document.body.classList.remove("presentation-active");
+
+            // Ocultar controles
+            presentationControls.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+
+            // Restaurar botón
+            toggleBtn.innerHTML = `<i class="fa-solid fa-play text-brand-red"></i> <span class="hidden sm:inline">Modo Presentación</span><span class="inline sm:hidden">Presentación</span>`;
+        }
+
+        function goToSlide(index) {
+            if (index < 0 || index >= sections.length) return;
+            currentSlideIndex = index;
+            const targetId = sections[index];
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+                // Hacer que la sección gane visibilidad revelándose directamente
+                const revealInSlide = targetElement.querySelector('.reveal');
+                if (revealInSlide) {
+                    revealInSlide.classList.add('active');
+                }
+            }
+
+            // Actualizar indicador
+            document.getElementById("slideIndicator").innerText = `${index + 1} / ${sections.length}`;
+        }
+
+        // Navegación de botones
+        document.getElementById("nextSlide").addEventListener("click", () => {
+            if (currentSlideIndex < sections.length - 1) {
+                goToSlide(currentSlideIndex + 1);
+            }
+        });
+
+        document.getElementById("prevSlide").addEventListener("click", () => {
+            if (currentSlideIndex > 0) {
+                goToSlide(currentSlideIndex - 1);
+            }
+        });
+
+        // Navegación mediante flechas de teclado
+        window.addEventListener("keydown", (e) => {
+            if (!isPresentationMode) return;
+            if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                e.preventDefault();
+                if (currentSlideIndex < sections.length - 1) {
+                    goToSlide(currentSlideIndex + 1);
+                }
+            } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                e.preventDefault();
+                if (currentSlideIndex > 0) {
+                    goToSlide(currentSlideIndex - 1);
+                }
+            } else if (e.key === "Escape") {
+                isPresentationMode = false;
+                exitPresentationMode();
+            }
+        });
+
+        // Adaptabilidad táctil simple para cambiar de slide
+        let touchStartY = 0;
+        let touchEndY = 0;
+        window.addEventListener("touchstart", (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        }, false);
+        window.addEventListener("touchend", (e) => {
+            if (!isPresentationMode) return;
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        }, false);
+
+        function handleSwipe() {
+            const threshold = 50; // distancia de swipe mínima
+            if (touchStartY - touchEndY > threshold) {
+                // Swipe arriba -> Siguiente Slide
+                if (currentSlideIndex < sections.length - 1) {
+                    goToSlide(currentSlideIndex + 1);
+                }
+            } else if (touchEndY - touchStartY > threshold) {
+                // Swipe abajo -> Slide anterior
+                if (currentSlideIndex > 0) {
+                    goToSlide(currentSlideIndex - 1);
+                }
+            }
+        }
+
+        // Lógica para toggle de modo oscuro / claro
+        const themeToggleBtn = document.getElementById("themeToggle");
+
+        // Cargar tema guardado o usar preferencia del sistema
+        const savedTheme = localStorage.getItem("theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "light" || (!savedTheme && !systemPrefersDark)) {
+            document.documentElement.classList.add("light-mode");
+        }
+
+        themeToggleBtn.addEventListener("click", () => {
+            const isLight = document.documentElement.classList.toggle("light-mode");
+            localStorage.setItem("theme", isLight ? "light" : "dark");
+        });
+    </script>
+</body>
+
+</html>
